@@ -8,13 +8,22 @@ export interface PostEntry {
   };
 }
 
-export function getPublishedPosts<T extends PostEntry>(entries: readonly T[]): T[] {
+export function getPublishedPosts<T extends PostEntry>(
+  entries: readonly T[],
+): T[] {
   return entries
     .filter((entry) => entry.data.draft !== true)
     .toSorted(
       (left, right) =>
         right.data.publishedAt.getTime() - left.data.publishedAt.getTime(),
     );
+}
+
+export function getRecentPosts<T extends PostEntry>(
+  posts: readonly T[],
+  limit: number,
+): T[] {
+  return posts.slice(0, limit);
 }
 
 export function getPostsByCategory<T extends PostEntry>(
