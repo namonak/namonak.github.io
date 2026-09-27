@@ -88,46 +88,50 @@ test("long prose strings wrap without widening the document", async ({
   ).toBe(true);
 });
 
-test("article tables stay contained and scroll on mobile", async ({
+test("article tables use wrapping by default and scroll only when marked", async ({
   page,
   isMobile,
 }) => {
-  const tableArticlePaths = [
-    "/android/kotlin-coroutines-cancellation/",
-    "/web/map-vs-object/",
-  ];
+  test.skip(!isMobile, "The narrow viewport is the table overflow boundary.");
 
-  for (const path of tableArticlePaths) {
-    await page.goto(path);
-    const prose = page.locator(".prose");
-    const tables = page.locator(".prose table");
-    await expect(tables.first()).toBeVisible();
-
-    const documentOverflow = await page.evaluate(
+  await page.goto("/database/database-types-scaling-performance/");
+  const explanationTable = page.locator(".prose table").first();
+  await expect(explanationTable).toBeVisible();
+  await expect(explanationTable.locator("th").first()).toHaveCSS(
+    "white-space",
+    "normal",
+  );
+  expect(
+    await page.evaluate(
       () =>
         document.documentElement.scrollWidth -
         document.documentElement.clientWidth,
-    );
-    expect(documentOverflow, `${path} widens the document`).toBe(0);
+    ),
+  ).toBe(0);
 
-    const proseWidth = (await prose.boundingBox())?.width ?? 0;
-    for (const table of await tables.all()) {
-      expect(
-        (await table.boundingBox())?.width,
-        `${path} table exceeds prose`,
-      ).toBeLessThanOrEqual(proseWidth);
-    }
-
-    if (isMobile) {
-      const hasScrollableTable = await tables.evaluateAll((renderedTables) =>
-        renderedTables.some((table) => table.scrollWidth > table.clientWidth),
-      );
-      expect(
-        hasScrollableTable,
-        `${path} table content should scroll internally`,
-      ).toBe(true);
-    }
-  }
+  await page.goto("/operating-system/cpu-scheduling/");
+  const numericTable = page.locator(".prose table.table-nowrap").first();
+  await expect(numericTable).toBeVisible();
+  await expect(numericTable.locator("th").first()).toHaveCSS(
+    "white-space",
+    "nowrap",
+  );
+  await numericTable.evaluate((element) => {
+    const cell = element.querySelector("td");
+    if (cell) cell.textContent = "numeric".repeat(48);
+  });
+  expect(
+    await numericTable.evaluate(
+      (element) => element.scrollWidth > element.clientWidth,
+    ),
+  ).toBe(true);
+  expect(
+    await page.evaluate(
+      () =>
+        document.documentElement.scrollWidth -
+        document.documentElement.clientWidth,
+    ),
+  ).toBe(0);
 });
 
 test("draft English posts are not served publicly", async ({ page }) => {

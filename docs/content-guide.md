@@ -36,6 +36,20 @@ cover: "/images/example.svg" # optional
 - Use standard Markdown images with files in `public/images/`, for example `![Description](/images/example.svg)`.
 - Keep wide code blocks and tables readable on mobile; the shared prose styles provide horizontal scrolling.
 
+## Tables
+
+Use a standard GFM table for explanations, comparisons, and procedures. Its cells wrap on narrow screens.
+
+Place `<!-- table-nowrap -->` directly before a command, path, identifier, or numeric table when a value must not break across lines. Only that immediately following table scrolls horizontally inside the article.
+
+```markdown
+<!-- table-nowrap -->
+
+| 작업 | 도착 | 실행 시간 |
+| ---- | ---: | --------: |
+| A    |    0 |       100 |
+```
+
 ## Mermaid
 
 Use a fenced `mermaid` block. It becomes SVG during the static build.

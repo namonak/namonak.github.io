@@ -41,6 +41,8 @@ FIFO(First In, First Out)는 도착 순서대로 작업을 실행합니다. 구�
 
 _그림 10.2. FIFO에서 긴 작업이 짧은 작업을 기다리게 만드는 convoy effect. 출처: [OSTEP 7장 CPU Scheduling](https://pages.cs.wisc.edu/~remzi/OSTEP/Korean/07-cpu-sched.pdf)_
 
+<!-- table-nowrap -->
+
 | 작업 | 도착 | 실행 시간 | 완료 | 반환 시간 |
 | ---- | ---: | --------: | ---: | --------: |
 | A    |    0 |       100 |  100 |       100 |
@@ -53,6 +55,8 @@ _그림 10.2. FIFO에서 긴 작업이 짧은 작업을 기다리게 만드는 c
 ## SJF와 STCF
 
 SJF(Shortest Job First)는 실행 시간이 짧은 작업을 먼저 실행합니다. 모든 작업이 동시에 도착하고 실행 시간을 알고 있다면 평균 반환 시간에 최적입니다.
+
+<!-- table-nowrap -->
 
 | 작업 | 도착 | 실행 시간 | 완료 | 반환 시간 |
 | ---- | ---: | --------: | ---: | --------: |
@@ -68,6 +72,8 @@ STCF(Shortest Time-to-Completion First), 또는 PSJF는 이를 선점으로 보�
 ![시간 10에 B와 C가 도착하자 A를 선점하는 STCF 시간축](/images/ostep/stcf.png)
 
 _그림 10.5. STCF는 짧은 작업이 도착하면 긴 작업을 선점합니다. 출처: [OSTEP 7장 CPU Scheduling](https://pages.cs.wisc.edu/~remzi/OSTEP/Korean/07-cpu-sched.pdf)_
+
+<!-- table-nowrap -->
 
 | 작업 | 도착 | 실행 시간 | 완료 | 반환 시간 |
 | ---- | ---: | --------: | ---: | --------: |
