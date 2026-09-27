@@ -1,3 +1,10 @@
+@font-face {
+  font-family: "Pretendard Variable";
+  src: url("/fonts/pretendard/PretendardVariable.woff2") format("woff2");
+  font-weight: 45 920;
+  font-display: swap;
+}
+
 :root {
   --color-ink: #152238;
   --color-muted: #61708a;
@@ -6,6 +13,7 @@
   --color-line: #dfe6ef;
   --color-accent: #2563eb;
   --color-accent-soft: #dbeafe;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   --content-width: 72rem;
   --article-width: 44rem;
   --space-1: 0.25rem;
@@ -17,11 +25,21 @@
   --space-7: 3rem;
   --radius: 0.75rem;
   font-family:
-    Inter, Pretendard, "Noto Sans KR", "Apple SD Gothic Neo", system-ui,
-    sans-serif;
+    "Pretendard Variable", Pretendard, "Noto Sans KR", "Apple SD Gothic Neo",
+    system-ui, sans-serif;
   color: var(--color-ink);
   background: var(--color-surface);
   font-synthesis: none;
+}
+
+html[data-theme="dark"] {
+  --color-ink: #edf3fc;
+  --color-muted: #aebbd0;
+  --color-surface: #0f1725;
+  --color-panel: #162235;
+  --color-line: #2a3a52;
+  --color-accent: #7babff;
+  --color-accent-soft: #203c67;
 }
 
 * {
@@ -128,8 +146,56 @@ a:hover {
 }
 
 .prose pre code {
-  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-family: var(--font-mono);
   font-size: 0.88rem;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.theme-selector {
+  display: inline-flex;
+  gap: 0;
+  margin: 0;
+  padding: 0.15rem;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  background: var(--color-panel);
+}
+
+.theme-selector label {
+  position: relative;
+  padding: 0.25rem 0.5rem;
+  border-radius: 999px;
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.theme-selector input {
+  position: absolute;
+  opacity: 0;
+}
+
+.theme-selector label:has(input:checked) {
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
+.theme-selector label:has(input:focus-visible) {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
 }
 
 .prose blockquote {

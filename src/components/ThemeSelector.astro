@@ -1,0 +1,59 @@
+<fieldset class="theme-selector" aria-label="색상 테마" data-theme-selector>
+  <legend class="sr-only">색상 테마</legend>
+  <label><input type="radio" name="theme" value="system" checked />시스템</label>
+  <label><input type="radio" name="theme" value="light" />라이트</label>
+  <label><input type="radio" name="theme" value="dark" />다크</label>
+</fieldset>
+
+<script>
+  const storageKey = "namonak.theme";
+  const selector = document.querySelector<HTMLElement>("[data-theme-selector]");
+  const media = window.matchMedia("(prefers-color-scheme: dark)");
+
+  type ThemeChoice = "system" | "light" | "dark";
+
+  const getStoredChoice = (): ThemeChoice => {
+    try {
+      const value = localStorage.getItem(storageKey);
+      return value === "light" || value === "dark" ? value : "system";
+    } catch {
+      return "system";
+    }
+  };
+
+  const applyChoice = (choice: ThemeChoice) => {
+    document.documentElement.dataset.theme =
+      choice === "system" ? (media.matches ? "dark" : "light") : choice;
+  };
+
+  const syncSelector = (choice: ThemeChoice) => {
+    const input = selector?.querySelector<HTMLInputElement>(
+      `input[value="${choice}"]`,
+    );
+    if (input) input.checked = true;
+  };
+
+  const handleSystemChange = () => {
+    if (getStoredChoice() === "system") applyChoice("system");
+  };
+
+  const initialize = () => {
+    const choice = getStoredChoice();
+    applyChoice(choice);
+    syncSelector(choice);
+  };
+
+  selector?.addEventListener("change", (event) => {
+    const input = event.target as HTMLInputElement;
+    const choice = input.value as ThemeChoice;
+    if (!input.checked || !["system", "light", "dark"].includes(choice)) return;
+
+    try {
+      localStorage.setItem(storageKey, choice);
+    } catch {}
+    applyChoice(choice);
+  });
+
+  media.addEventListener("change", handleSystemChange);
+  initialize();
+</script>
