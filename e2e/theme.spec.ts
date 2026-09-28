@@ -7,24 +7,31 @@ test("uses the saved dark choice before rendering the selector", async ({
   await page.goto("/");
 
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-  await expect(page.getByRole("radio", { name: "다크" })).toBeChecked();
+  await expect(
+    page.getByRole("button", { name: "테마: 다크. 다음: 시스템" }),
+  ).toHaveText("☾");
 });
 
-test("stores keyboard theme changes and resolves the system choice", async ({
+test("cycles saved choices and resolves the system choice", async ({
   page,
 }) => {
   await page.goto("/");
 
-  const system = page.getByRole("radio", { name: "시스템" });
-  await system.focus();
-  await page.keyboard.press("ArrowRight");
-  await expect(page.getByRole("radio", { name: "라이트" })).toBeChecked();
+  const toggle = page.locator("[data-theme-toggle]");
+  await expect(toggle).toHaveAccessibleName("테마: 시스템. 다음: 라이트");
+  await toggle.click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await expect
     .poll(() => page.evaluate(() => localStorage.getItem("namonak.theme")))
     .toBe("light");
 
-  await system.check();
+  await toggle.click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+
+  await toggle.click();
+  await expect(
+    page.getByRole("button", { name: "테마: 시스템. 다음: 라이트" }),
+  ).toHaveText("◐");
   await page.emulateMedia({ colorScheme: "dark" });
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
 

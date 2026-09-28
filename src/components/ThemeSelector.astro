@@ -1,16 +1,14 @@
-<fieldset class="theme-selector" aria-label="색상 테마" data-theme-selector>
-  <legend class="sr-only">색상 테마</legend>
-  <label><input type="radio" name="theme" value="system" checked />시스템</label>
-  <label><input type="radio" name="theme" value="light" />라이트</label>
-  <label><input type="radio" name="theme" value="dark" />다크</label>
-</fieldset>
+<button class="theme-toggle" type="button" data-theme-toggle>◐</button>
 
 <script>
   const storageKey = "namonak.theme";
-  const selector = document.querySelector<HTMLElement>("[data-theme-selector]");
+  const button = document.querySelector<HTMLButtonElement>("[data-theme-toggle]");
   const media = window.matchMedia("(prefers-color-scheme: dark)");
 
   type ThemeChoice = "system" | "light" | "dark";
+  const choices: ThemeChoice[] = ["system", "light", "dark"];
+  const labels = { system: "시스템", light: "라이트", dark: "다크" };
+  const icons = { system: "◐", light: "☀", dark: "☾" };
 
   const getStoredChoice = (): ThemeChoice => {
     try {
@@ -26,11 +24,12 @@
       choice === "system" ? (media.matches ? "dark" : "light") : choice;
   };
 
-  const syncSelector = (choice: ThemeChoice) => {
-    const input = selector?.querySelector<HTMLInputElement>(
-      `input[value="${choice}"]`,
-    );
-    if (input) input.checked = true;
+  const syncButton = (choice: ThemeChoice) => {
+    if (!button) return;
+    const next = choices[(choices.indexOf(choice) + 1) % choices.length];
+    button.textContent = icons[choice];
+    button.ariaLabel = `테마: ${labels[choice]}. 다음: ${labels[next]}`;
+    button.title = button.ariaLabel;
   };
 
   const handleSystemChange = () => {
@@ -40,18 +39,17 @@
   const initialize = () => {
     const choice = getStoredChoice();
     applyChoice(choice);
-    syncSelector(choice);
+    syncButton(choice);
   };
 
-  selector?.addEventListener("change", (event) => {
-    const input = event.target as HTMLInputElement;
-    const choice = input.value as ThemeChoice;
-    if (!input.checked || !["system", "light", "dark"].includes(choice)) return;
+  button?.addEventListener("click", () => {
+    const choice = choices[(choices.indexOf(getStoredChoice()) + 1) % choices.length];
 
     try {
       localStorage.setItem(storageKey, choice);
     } catch {}
     applyChoice(choice);
+    syncButton(choice);
   });
 
   media.addEventListener("change", handleSystemChange);
