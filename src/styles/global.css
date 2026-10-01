@@ -164,6 +164,7 @@ a:hover {
 
 .theme-toggle {
   display: grid;
+  place-items: center;
   width: 2rem;
   height: 2rem;
   margin: 0;
