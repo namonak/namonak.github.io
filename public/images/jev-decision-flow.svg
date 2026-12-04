@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" role="img" aria-labelledby="title desc">
+<title id="title">Jev가 프로그램의 판단을 돕는 과정</title>
+<desc id="desc">사용자 문의와 사전에 정의된 질문이 Jev에 전달되고, 선택과 확률이 프로그램의 후속 처리에 사용됩니다.</desc>
+<rect width="600" height="800" rx="24" fill="#f5f7fb"/>
+<text x="30" y="48" fill="#182434" font-family="sans-serif" font-weight="700" font-size="26">Jev가 판단하는 과정</text>
+<text x="30" y="83" fill="#596777" font-family="sans-serif" font-size="20">사람은 자연어로 입력하고, 프로그램이 질문을 작성합니다.</text>
+<rect x="30" y="110" width="540" height="120" rx="16" fill="#fff" stroke="#dbe3ed" stroke-width="2"/>
+<text x="52" y="148" fill="#2563eb" font-family="sans-serif" font-size="22" font-weight="700">STATE · 평가할 내용</text>
+<text x="52" y="194" fill="#17243a" font-family="sans-serif" font-size="23">“결제했는데 무료 요금제로 표시돼요.”</text>
+<rect x="30" y="255" width="540" height="145" rx="16" fill="#fff" stroke="#dbe3ed" stroke-width="2"/>
+<text x="52" y="293" fill="#2563eb" font-family="sans-serif" font-size="22" font-weight="700">QUESTIONS · 미리 정의한 질문</text>
+<text x="52" y="335" fill="#17243a" font-family="sans-serif" font-size="23">어느 팀이 처리할까요?</text>
+<text x="52" y="374" fill="#596777" font-family="sans-serif" font-size="21">결제 · 기술 · 계정 · 기타</text>
+<path d="M300 407 V435 M290 426 L300 436 L310 426" stroke="#8194ad" stroke-width="3" fill="none"/>
+<rect x="30" y="445" width="540" height="145" rx="16" fill="#eaf1ff" stroke="#bfd2f9" stroke-width="2"/>
+<text x="52" y="483" fill="#2458c6" font-family="sans-serif" font-size="22" font-weight="700">JEV · 실제 호출 결과</text>
+<text x="52" y="525" fill="#17243a" font-family="sans-serif" font-size="23">결제 0.79 · 기술 0.21</text>
+<text x="52" y="564" fill="#596777" font-family="sans-serif" font-size="21">선택: 결제 / confidence: 0.72</text>
+<rect x="30" y="620" width="540" height="140" rx="16" fill="#182f52"/>
+<text x="52" y="665" fill="#fff" font-family="sans-serif" font-size="23">후속 처리</text>
+<text x="52" y="710" fill="#fff" font-family="sans-serif" font-size="21">담당자 배정 · 다른 모델 호출 · 사람의 검토</text>
+</svg>
